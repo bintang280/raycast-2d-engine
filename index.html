@@ -2,12 +2,75 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>vite-template</title>
+    <title>2D Dynamic Lighting & Raycasting Engine</title>
   </head>
   <body>
-    <div id="app"></div>
+    <canvas id="scene"></canvas>
+
+    <aside class="hud-panel">
+      <header class="hud-header">
+        <h1>RAYCAST 2D ENGINE</h1>
+        <span class="badge">TS + Canvas</span>
+      </header>
+
+      <div class="telemetry-grid">
+        <div class="stat-box">
+          <span class="stat-label">FPS</span>
+          <span id="stat-fps" class="stat-value">60</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">COMPUTE</span>
+          <span id="stat-compute" class="stat-value">0.00 ms</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">RAYS</span>
+          <span id="stat-rays" class="stat-value">0</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">SEGMENTS</span>
+          <span id="stat-segments" class="stat-value">0</span>
+        </div>
+      </div>
+
+      <div class="controls">
+        <label class="control-row">
+          <span>Debug Wireframe</span>
+          <input id="toggle-debug" type="checkbox" checked />
+        </label>
+
+        <label class="control-row">
+          <span>Background Grid</span>
+          <input id="toggle-grid" type="checkbox" checked />
+        </label>
+
+        <div class="control-group">
+          <div class="control-row">
+            <span>Light Radius</span>
+            <span id="val-radius" class="mono">420 px</span>
+          </div>
+          <input id="input-radius" type="range" min="150" max="900" value="420" />
+        </div>
+
+        <label class="control-row">
+          <span>Cursor Light Color</span>
+          <input id="input-color" type="color" value="#38bdf8" />
+        </label>
+
+        <div class="button-row">
+          <button id="btn-add-light" type="button">+ Pin Light</button>
+          <button id="btn-clear-lights" type="button">Clear Pins</button>
+        </div>
+        <button id="btn-randomize" type="button" class="btn-secondary">
+          Randomize Obstacles
+        </button>
+      </div>
+
+      <p class="hint">
+        Gerakkan kursor untuk mengarahkan cahaya • Klik kanvas untuk menaruh lampu tambahan
+      </p>
+    </aside>
+
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
